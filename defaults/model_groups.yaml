@@ -1,0 +1,348 @@
+# Hierarchical model grouping manifest.
+# Each group has 1+ dimensions. For multi-dimension groups, use `combinations`
+# to map (dim1, dim2) -> config. Single-dimension groups resolve via option.config.
+
+groups:
+  - id: ltx2_2_0_distilled_19B
+    name: "LTX-2 2.0 Distilled 19B"
+    family: ltx
+    description: "Fast distilled LTX-2, 8 inference steps"
+    dimensions:
+      - id: quantization
+        name: "Quantization"
+        type: single_choice
+        options:
+          - config: ltx2_distilled
+            label: "FP16 (full)"
+            vram_gb: 20
+          - config: ltx2_distilled_gguf_q8_0
+            label: "GGUF Q8"
+            vram_gb: 14
+          - config: ltx2_distilled_gguf_q6_k
+            label: "GGUF Q6"
+            vram_gb: 11
+          - config: ltx2_distilled_gguf_q4_k_m
+            label: "GGUF Q4"
+            vram_gb: 8
+            notes: "Recommended for 8GB GPUs"
+
+  - id: ltx2_2_3_distilled_22B
+    name: "LTX-2 2.3 Distilled 22B"
+    family: ltx
+    description: "Newer distilled LTX-2, 8 steps, 22B params"
+    dimensions:
+      - id: quantization
+        name: "Quantization"
+        type: single_choice
+        options:
+          - config: ltx2_22B_distilled
+            label: "FP16 (full)"
+            vram_gb: 22
+          - config: ltx2_22B_distilled_gguf_q8_0
+            label: "GGUF Q8"
+            vram_gb: 16
+          - config: ltx2_22B_distilled_gguf_q6_k
+            label: "GGUF Q6"
+            vram_gb: 13
+          - config: ltx2_22B_distilled_gguf_q4_k_m
+            label: "GGUF Q4"
+            vram_gb: 9
+
+  - id: ltx2_2_0_dev_19B
+    name: "LTX-2 2.0 Dev 19B"
+    family: ltx
+    description: "Full LTX-2 dev model, 40 steps, higher quality"
+    dimensions:
+      - id: quantization
+        name: "Quantization"
+        type: single_choice
+        options:
+          - config: ltx2_19B
+            label: "FP16"
+            vram_gb: 20
+          - config: ltx2_19B_nvfp4
+            label: "NVFP4"
+            vram_gb: 10
+
+  - id: ltx2_2_3_dev_22B
+    name: "LTX-2 2.3 Dev 22B"
+    family: ltx
+    description: "Full LTX-2.3 dev model, 30 steps, 22B params"
+    dimensions:
+      - id: quantization
+        name: "Quantization"
+        type: single_choice
+        options:
+          - config: ltx2_22B
+            label: "FP16"
+            vram_gb: 22
+          - config: ltx2_22B_nvfp4
+            label: "NVFP4"
+            vram_gb: 11
+
+  - id: wan22_ovi_1_1
+    name: "Wan2.2 Ovi v1.1"
+    family: wan
+    description: "Video + synchronized audio generation with speaking characters"
+    dimensions:
+      - id: duration
+        name: "Duration"
+        type: single_choice
+        options:
+          - id: 5s
+            label: "5 seconds"
+          - id: 10s
+            label: "10 seconds"
+      - id: acceleration
+        name: "Speed"
+        type: single_choice
+        options:
+          - id: standard
+            label: "Standard (30 steps)"
+          - id: fastwan
+            label: "FastWan (fewer steps)"
+    combinations:
+      - when: { duration: 5s, acceleration: standard }
+        config: ovi_1_1
+        vram_gb: 18
+      - when: { duration: 5s, acceleration: fastwan }
+        config: ovi_1_1_fastwan
+        vram_gb: 18
+      - when: { duration: 10s, acceleration: standard }
+        config: ovi_1_1_10s
+        vram_gb: 22
+      - when: { duration: 10s, acceleration: fastwan }
+        config: ovi_1_1_10s_fastwan
+        vram_gb: 22
+
+  - id: wan22_ovi_1_0
+    name: "Wan2.2 Ovi v1.0"
+    family: wan
+    description: "Original Ovi video+audio generator"
+    dimensions:
+      - id: acceleration
+        name: "Speed"
+        type: single_choice
+        options:
+          - config: ovi
+            label: "Standard"
+            vram_gb: 18
+          - config: ovi_fastwan
+            label: "FastWan"
+            vram_gb: 18
+
+  - id: wan22_vace_14B
+    name: "Wan2.2 Vace 14B (Video Editing)"
+    family: wan
+    description: "Control generation with reference frames, masks, editing"
+    dimensions:
+      - id: variant
+        name: "Fine-tune"
+        type: single_choice
+        options:
+          - config: vace_14B
+            label: "Standard"
+            vram_gb: 16
+          - config: vace_14B_2_2
+            label: "Wan 2.2 backbone"
+            vram_gb: 16
+          - config: vace_14B_cocktail
+            label: "Cocktail"
+            vram_gb: 16
+          - config: vace_14B_cocktail_2_2
+            label: "Cocktail 2.2"
+            vram_gb: 16
+          - config: vace_14B_fusionix
+            label: "FusioniX (fast)"
+            vram_gb: 16
+          - config: vace_14B_lightning_3p_2_2
+            label: "Lightning 3-phase"
+            vram_gb: 16
+          - config: vace_14B_sf
+            label: "Smooth Finish"
+            vram_gb: 16
+
+  - id: wan22_t2v_14B
+    name: "Wan2.2 Text-to-Video 14B"
+    family: wan
+    description: "Text-to-video, 14B parameters"
+    dimensions:
+      - id: variant
+        name: "Fine-tune"
+        type: single_choice
+        options:
+          - config: t2v_2_2
+            label: "Standard"
+            vram_gb: 16
+
+  - id: wan22_i2v_14B
+    name: "Wan2.2 Image-to-Video 14B"
+    family: wan
+    description: "Image-to-video with enhancements"
+    dimensions:
+      - id: variant
+        name: "Fine-tune"
+        type: single_choice
+        options:
+          - config: i2v_2_2
+            label: "Standard"
+            vram_gb: 16
+          - config: i2v_2_2_Enhanced_Lightning_v2
+            label: "Enhanced Lightning v2"
+            vram_gb: 16
+          - config: i2v_2_2_svi2pro
+            label: "SVI 2 Pro"
+            vram_gb: 16
+          - config: i2v_2_2_Enhanced_Lightning_v2_svi2pro
+            label: "Enhanced Lightning v2 + SVI 2 Pro"
+            vram_gb: 16
+          - config: i2v_2_2_multitalk
+            label: "Multitalk"
+            vram_gb: 16
+
+  - id: wan21_t2v_14B
+    name: "Wan2.1 Text-to-Video 14B"
+    family: wan
+    description: "Original Wan 2.1 T2V"
+    dimensions:
+      - id: variant
+        name: "Fine-tune"
+        type: single_choice
+        options:
+          - config: t2v
+            label: "Standard 14B"
+            vram_gb: 16
+          - config: t2v_1.3B
+            label: "1.3B (lightweight)"
+            vram_gb: 4
+          - config: t2v_fusionix
+            label: "FusioniX (fast)"
+            vram_gb: 16
+          - config: t2v_sf
+            label: "Smooth Finish"
+            vram_gb: 16
+          - config: t2v_nexus_1.3B
+            label: "Nexus 1.3B"
+            vram_gb: 4
+          - config: t2v_1.3B_nvfp4
+            label: "1.3B NVFP4"
+            vram_gb: 3
+
+  - id: wan21_i2v_14B
+    name: "Wan2.1 Image-to-Video 14B"
+    family: wan
+    description: "Wan 2.1 I2V with resolution variants"
+    dimensions:
+      - id: resolution
+        name: "Resolution"
+        type: single_choice
+        options:
+          - id: 480p
+            label: "480p"
+          - id: 720p
+            label: "720p"
+      - id: variant
+        name: "Fine-tune"
+        type: single_choice
+        options:
+          - id: standard
+            label: "Standard"
+          - id: fusionix
+            label: "FusioniX (fast)"
+          - id: nvfp4
+            label: "NVFP4"
+    combinations:
+      - when: { resolution: 480p, variant: standard }
+        config: i2v
+        vram_gb: 16
+      - when: { resolution: 480p, variant: fusionix }
+        config: i2v_fusionix
+        vram_gb: 16
+      - when: { resolution: 480p, variant: nvfp4 }
+        config: i2v_nvfp4
+        vram_gb: 9
+      - when: { resolution: 720p, variant: standard }
+        config: i2v_720p
+        vram_gb: 17
+
+  - id: hunyuan_1_5_i2v
+    name: "HunyVideo 1.5 Image-to-Video"
+    family: hunyuan
+    description: "Hunyuan 1.5 I2V with step-distilled variants"
+    dimensions:
+      - id: resolution
+        name: "Resolution"
+        type: single_choice
+        options:
+          - id: 480p
+            label: "480p"
+          - id: 720p
+            label: "720p (if available)"
+      - id: speed
+        name: "Speed"
+        type: single_choice
+        options:
+          - id: standard
+            label: "Standard"
+          - id: step_distilled
+            label: "Step-distilled (fast)"
+    combinations:
+      - when: { resolution: 480p, speed: standard }
+        config: hunyuan_1_5_480_i2v
+        vram_gb: 12
+      - when: { resolution: 480p, speed: step_distilled }
+        config: hunyuan_1_5_480_i2v_step_distilled
+        vram_gb: 12
+
+  - id: hunyuan_1_5_t2v
+    name: "HunyVideo 1.5 Text-to-Video"
+    family: hunyuan
+    description: "Hunyuan 1.5 T2V"
+    dimensions:
+      - id: speed
+        name: "Speed"
+        type: single_choice
+        options:
+          - config: hunyuan_1_5_480_t2v
+            label: "Standard"
+            vram_gb: 12
+          - config: hunyuan_1_5_480_t2v_lightx2v
+            label: "Lightx2v (fast)"
+            vram_gb: 12
+
+  - id: kandinsky_5_lite
+    name: "Kandinsky 5 Lite"
+    family: kandinsky
+    description: "Kandinsky 5 lightweight models"
+    dimensions:
+      - id: mode
+        name: "Mode"
+        type: single_choice
+        options:
+          - id: t2v
+            label: "Text-to-Video"
+          - id: i2v
+            label: "Image-to-Video"
+      - id: duration
+        name: "Duration"
+        type: single_choice
+        options:
+          - id: default
+            label: "Default"
+          - id: 5s_distill
+            label: "5s distilled"
+          - id: 10s_distill
+            label: "10s distilled"
+    combinations:
+      - when: { mode: t2v, duration: default }
+        config: k5_lite_t2v
+        vram_gb: 8
+      - when: { mode: t2v, duration: 5s_distill }
+        config: k5_lite_t2v_5s_distil
+        vram_gb: 8
+      - when: { mode: t2v, duration: 10s_distill }
+        config: k5_lite_t2v_10s_distil
+        vram_gb: 8
+      - when: { mode: i2v, duration: default }
+        config: k5_lite_i2v
+        vram_gb: 8
