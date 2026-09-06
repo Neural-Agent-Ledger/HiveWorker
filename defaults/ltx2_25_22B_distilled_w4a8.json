@@ -1,0 +1,16 @@
+{
+    "model": {
+        "name": "LTX-2 2.5 Distilled AsymW4A8 INT4 22B",
+        "architecture": "ltx2_25_22B",
+        "description": "LTX-2.5 creates synchronized video and sound from a text prompt, with optional start and end images, soundtrack guidance, raw control video, injected reference frames, and continuation for longer clips. This AsymW4A8 INT4 Distilled checkpoint keeps the fast 8-step workflow at 14.4 GB and, unlike the NVFP4 build, does not require a Blackwell GPU.",
+        "URLs": [
+            "https://huggingface.co/tsolful/LTX_2.5_INT4_W4A8_ConvRot/resolve/main/ltx-2.5-22b-distilled-transformer_W4A8_Mixed.safetensors"
+        ],
+        "preload_URLs": "ltx2_25_22B",
+        "ltx2_pipeline": "distilled"
+    },
+    "prompt": "A warm sunny backyard. The camera starts in a tight cinematic close-up of a woman and a man in their 30s, facing each other with serious expressions. The woman, emotional and dramatic, says softly, \"That's it... Dad's lost it. And we've lost Dad.\"The man exhales, slightly annoyed: \"Stop being so dramatic, Jess.\"A beat. He glances aside, then mutters defensively, \"He's just having fun.\"The camera slowly pans right, revealing the grandfather in the garden wearing enormous butterfly wings, waving his arms in the air like he's trying to take off.He shouts, \"Wheeeew!\" as he flaps his wings with full commitment.The woman covers her face, on the verge of tears. The tone is deadpan, absurd, and quietly tragic.",
+    "num_inference_steps": 8,
+    "video_length": 241,
+    "resolution": "1280x704"
+}
